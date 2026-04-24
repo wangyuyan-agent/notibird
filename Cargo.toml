@@ -1,0 +1,25 @@
+[package]
+name = "notibird"
+version = "0.2.0"
+edition = "2024"
+description = "飞鸽传书 — 包装任意命令，执行完后通过 Pushover 把结果推送到你的手机"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/wangyuyan-agent/notibird"
+keywords = ["cli", "notification", "pushover", "wrapper"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+ureq = "2"
+rust-i18n = "3"
+
+[package.metadata.i18n]
+available-locales = ["en", "zh-CN", "zh-TW"]
+default-locale = "en"
+load-path = "locales"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
